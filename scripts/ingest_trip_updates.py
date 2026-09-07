@@ -5,6 +5,7 @@ import streamlit as st
 import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import Json
+import time
 
 load_dotenv()
 
@@ -52,9 +53,18 @@ def insert_raw_poll(conn, feed_timestamp, payload):
 
 def main ():
     conn = get_connection()
-    # print(conn)
-    data = request()
-    insert_raw_poll(conn, data["header"]["timestamp"], data)
+    try:    
+        while True: 
+            data = request()
+            if data is not None: 
+                insert_raw_poll(conn, data["header"]["timestamp"], data)
+            else:
+                print("Skipped insert, request() returned no data! ")
+            time.sleep(7 * 60)
+    except KeyboardInterrupt:
+        print("Stopping poll loop :0 !")
+    finally: 
+        conn.close()
     return
 if __name__ == '__main__':
     main()
