@@ -60,7 +60,7 @@ def main ():
                 insert_raw_poll(conn, data["header"]["timestamp"], data)
             else:
                 print("Skipped insert, request() returned no data! ")
-            time.sleep(7 * 60)
+            time.sleep(10 * 60)
     except KeyboardInterrupt:
         print("Stopping poll loop :0 !")
     finally: 
